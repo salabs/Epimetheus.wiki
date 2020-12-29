@@ -11,3 +11,8 @@ Items in the TestArchiver data model receive an integer id referring to that ite
 
 Confusingly each build also has a `build_id` which is actually a string that will default to the `build_number` if it is not otherwise specified. The `build_id` is used to identify the build when it does not actually have a build number (that actually is a number) that could be used to tie the build to some external system such as CI builds. For example the `build_id` could be a commit hash or version of the system under test which would allow aggregating all the test results related to that specific version in the same build.
 
+### Repository
+Repository is a term used to differentiate suites/test cases that belong to different projects. By default all tests are in `default` repository. If tests from multiple repositories/projects are archived, the tests can be marked belonging to different repositories with `--repository` option of TestArchiver.
+
+### Test cases vs test results
+The test archive that Epimetheus visualises only contains results from actual executions of test cases. In other words, the system has no knowledge of tests that have not been executed and their results archived. Nevertheless, the test archive identifies individual test cases or suites and links them to data about their individual executions.
